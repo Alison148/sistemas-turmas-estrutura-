@@ -1,0 +1,65 @@
+/* ======== GLOBAL STYLES ======== */
+
+* {
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #212529;
+  background-color: #f8f9fa;
+}
+
+/* Botões padrão */
+.btn-success {
+  background-color: #198754;
+  border: none;
+  border-radius: 0.4rem;
+  font-weight: 600;
+}
+
+.btn-success:hover {
+  background-color: #157347;
+  transform: scale(1.02);
+}
+
+/* Links e textos */
+a {
+  color: #198754;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar moderna */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #198754;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #157347;
+}
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f6f7;
+  color: #333;
+}
+
+h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+p {
+  line-height: 1.6;
+}

@@ -1,0 +1,15 @@
+<div class="container mt-4">
+  <h3>🪪 Matrículas</h3>
+
+  <div class="card p-3 mb-3">
+    <input [(ngModel)]="alunoId" class="form-control mb-2" placeholder="ID do Aluno" />
+    <input [(ngModel)]="turmaId" class="form-control mb-2" placeholder="ID da Turma" />
+    <button (click)="add()" class="btn btn-success w-100">Adicionar</button>
+  </div>
+
+  <ul class="list-group">
+    <li *ngFor="let m of matriculas" class="list-group-item">
+      Aluno: {{ m.alunoId }} — Turma: {{ m.turmaId }}
+    </li>
+  </ul>
+</div>

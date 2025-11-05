@@ -1,0 +1,41 @@
+h3 {
+  color: #198754;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+  background-color: #f8f9fa;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+input {
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  background-color: #198754;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #157347;
+}
+
+.list-group-item {
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.list-group-item:hover {
+  background-color: #198754;
+  color: white;
+}

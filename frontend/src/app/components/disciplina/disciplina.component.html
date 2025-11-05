@@ -1,0 +1,14 @@
+<div class="container mt-4">
+  <h3>📚 Disciplinas</h3>
+
+  <div class="card p-3 mb-3">
+    <input [(ngModel)]="nome" class="form-control mb-2" placeholder="Nome da disciplina" />
+    <button (click)="add()" class="btn btn-success w-100">Adicionar</button>
+  </div>
+
+  <ul class="list-group">
+    <li *ngFor="let d of disciplinas" class="list-group-item">
+      {{ d.nome }}
+    </li>
+  </ul>
+</div>

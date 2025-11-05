@@ -1,0 +1,71 @@
+/* ===== LOGIN PAGE STYLES ===== */
+
+body {
+  background: linear-gradient(135deg, #0c0f0a, #1a1f1a);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 1rem;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+h3 {
+  font-weight: 700;
+  color: #198754;
+  text-align: center;
+}
+
+label {
+  font-weight: 600;
+  color: #333;
+}
+
+.form-control {
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+.btn {
+  background-color: #198754;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #157347;
+  transform: scale(1.02);
+}
+
+@media (max-width: 600px) {
+  .card {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .card {
+    margin: 2rem;
+    padding: 2rem;
+  }
+}

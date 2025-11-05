@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-success">📚 Painel de Turmas e Matrículas</h2>
+    <button (click)="logout()" class="btn btn-outline-danger">Sair</button>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4">
+      <h4>Alunos</h4>
+      <ul class="list-group">
+        <li *ngFor="let a of alunos" class="list-group-item">{{ a.nome }}</li>
+      </ul>
+    </div>
+
+    <div class="col-md-4">
+      <h4>Turmas</h4>
+      <ul class="list-group">
+        <li *ngFor="let t of turmas" class="list-group-item">{{ t.nome }} - {{ t.ano }}</li>
+      </ul>
+    </div>
+
+    <div class="col-md-4">
+      <h4>Matrículas</h4>
+      <ul class="list-group">
+        <li *ngFor="let m of matriculas" class="list-group-item">
+          Aluno ID: {{ m.AlunoId }} | Turma ID: {{ m.TurmaId }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

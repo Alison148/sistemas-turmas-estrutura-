@@ -1,0 +1,15 @@
+<div class="container mt-4">
+  <h3>👨‍🏫 Professores</h3>
+
+  <div class="card p-3 mb-3">
+    <input [(ngModel)]="nome" class="form-control mb-2" placeholder="Nome" />
+    <input [(ngModel)]="especialidade" class="form-control mb-2" placeholder="Especialidade" />
+    <button (click)="add()" class="btn btn-success w-100">Adicionar</button>
+  </div>
+
+  <ul class="list-group">
+    <li *ngFor="let p of professores" class="list-group-item">
+      {{ p.nome }} — {{ p.especialidade }}
+    </li>
+  </ul>
+</div>

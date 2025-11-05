@@ -1,0 +1,15 @@
+<div class="container mt-4">
+  <h3>🧑‍🎓 Gerenciar Alunos</h3>
+
+  <div class="card p-3 mb-3">
+    <input [(ngModel)]="nome" class="form-control mb-2" placeholder="Nome do aluno" />
+    <input [(ngModel)]="email" class="form-control mb-2" placeholder="Email" />
+    <button (click)="addAluno()" class="btn btn-success w-100">Adicionar</button>
+  </div>
+
+  <ul class="list-group">
+    <li *ngFor="let aluno of alunos" class="list-group-item">
+      {{ aluno.nome }} — {{ aluno.email }}
+    </li>
+  </ul>
+</div>

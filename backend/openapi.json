@@ -1,0 +1,245 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Sistema de Turmas e Matrículas – API",
+    "version": "1.0.0",
+    "description": "API Node.js + Express + SQLite com autenticação JWT. Permite gerenciar turmas, alunos, professores, disciplinas e matrículas de forma integrada."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000",
+      "description": "Servidor Backend Local"
+    }
+  ],
+  "tags": [
+    { "name": "Autenticação", "description": "Login e registro de usuários (JWT)" },
+    { "name": "Alunos", "description": "Gerenciamento de alunos" },
+    { "name": "Professores", "description": "Gerenciamento de professores" },
+    { "name": "Disciplinas", "description": "Gerenciamento de disciplinas" },
+    { "name": "Turmas", "description": "Gerenciamento de turmas" },
+    { "name": "Matrículas", "description": "Vinculação entre alunos, professores e disciplinas" }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": ["Autenticação"],
+        "summary": "Registrar novo usuário",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string", "example": "Admin" },
+                  "email": { "type": "string", "example": "admin@teste.com" },
+                  "senha": { "type": "string", "example": "123456" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Usuário criado com sucesso" },
+          "400": { "description": "Erro no cadastro" }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Autenticação"],
+        "summary": "Login e geração de token JWT",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string", "example": "admin@teste.com" },
+                  "senha": { "type": "string", "example": "123456" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login realizado com sucesso (retorna token JWT)" },
+          "400": { "description": "Credenciais inválidas" }
+        }
+      }
+    },
+    "/api/alunos": {
+      "get": {
+        "tags": ["Alunos"],
+        "summary": "Listar alunos cadastrados",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de alunos retornada com sucesso" }
+        }
+      },
+      "post": {
+        "tags": ["Alunos"],
+        "summary": "Cadastrar novo aluno",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string", "example": "Maria Silva" },
+                  "matricula": { "type": "string", "example": "A001" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Aluno criado com sucesso" }
+        }
+      }
+    },
+    "/api/professores": {
+      "get": {
+        "tags": ["Professores"],
+        "summary": "Listar professores",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de professores retornada com sucesso" }
+        }
+      },
+      "post": {
+        "tags": ["Professores"],
+        "summary": "Cadastrar novo professor",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string", "example": "João Pereira" },
+                  "email": { "type": "string", "example": "joao@teste.com" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Professor criado com sucesso" }
+        }
+      }
+    },
+    "/api/disciplinas": {
+      "get": {
+        "tags": ["Disciplinas"],
+        "summary": "Listar disciplinas",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de disciplinas retornada com sucesso" }
+        }
+      },
+      "post": {
+        "tags": ["Disciplinas"],
+        "summary": "Cadastrar nova disciplina",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string", "example": "Matemática" },
+                  "cargaHoraria": { "type": "integer", "example": 60 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Disciplina criada com sucesso" }
+        }
+      }
+    },
+    "/api/turmas": {
+      "get": {
+        "tags": ["Turmas"],
+        "summary": "Listar turmas cadastradas",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de turmas retornada com sucesso" }
+        }
+      },
+      "post": {
+        "tags": ["Turmas"],
+        "summary": "Cadastrar nova turma",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string", "example": "Turma 1ºB - 2025" },
+                  "ano": { "type": "integer", "example": 2025 },
+                  "periodo": { "type": "string", "example": "Matutino" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Turma criada com sucesso" }
+        }
+      }
+    },
+    "/api/matriculas": {
+      "get": {
+        "tags": ["Matrículas"],
+        "summary": "Listar todas as matrículas com informações de aluno, disciplina e turma",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de matrículas retornada com sucesso" }
+        }
+      },
+      "post": {
+        "tags": ["Matrículas"],
+        "summary": "Realizar uma nova matrícula",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "alunoId": { "type": "integer", "example": 1 },
+                  "turmaId": { "type": "integer", "example": 2 },
+                  "disciplinaId": { "type": "integer", "example": 3 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Matrícula criada com sucesso" },
+          "400": { "description": "Erro ao criar matrícula" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

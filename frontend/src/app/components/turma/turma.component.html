@@ -1,0 +1,15 @@
+<div class="container mt-4">
+  <h3>🏫 Turmas</h3>
+
+  <div class="card p-3 mb-3">
+    <input [(ngModel)]="nome" class="form-control mb-2" placeholder="Nome da turma" />
+    <input [(ngModel)]="ano" class="form-control mb-2" placeholder="Ano" />
+    <button (click)="add()" class="btn btn-success w-100">Adicionar</button>
+  </div>
+
+  <ul class="list-group">
+    <li *ngFor="let t of turmas" class="list-group-item">
+      {{ t.nome }} — {{ t.ano }}
+    </li>
+  </ul>
+</div>

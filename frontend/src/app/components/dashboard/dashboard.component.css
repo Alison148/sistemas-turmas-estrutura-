@@ -1,0 +1,62 @@
+/* ===== DASHBOARD PAGE STYLES ===== */
+
+body {
+  background-color: #f7f9f8;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  min-height: 100vh;
+}
+
+h2 {
+  font-weight: 700;
+  color: #198754;
+}
+
+h4 {
+  font-weight: 600;
+  color: #198754;
+  border-bottom: 2px solid #198754;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+.list-group-item {
+  border-radius: 0.4rem;
+  margin-bottom: 5px;
+  border: 1px solid #e0e0e0;
+  transition: all 0.2s ease-in-out;
+}
+
+.list-group-item:hover {
+  background-color: #198754;
+  color: #fff;
+  transform: scale(1.02);
+}
+
+.btn-outline-danger {
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.container {
+  padding-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .col-md-4 {
+    margin-bottom: 20px;
+  }
+
+  .list-group-item {
+    font-size: 14px;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .list-group-item {
+    font-size: 16px;
+  }
+}
