@@ -69,35 +69,60 @@ Copiar código
 
 ## ⚙️ Como Executar o Projeto
 
-### 🧩 1. Clonar o repositório
+### 🐳 Opção 1: Usando Docker (Recomendado)
+
+**Pré-requisitos**: Docker e Docker Compose instalados
+
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/Alison148/sistema-turmas-estrutura-.git
+cd sistema-turmas-estrutura-completa
+
+# 2. Executar o script de inicialização
+./start-docker.sh
+
+# Ou manualmente:
+docker compose build
+docker compose up -d
+```
+
+**Acessar a aplicação:**
+- Frontend: http://localhost:4200
+- Backend: http://localhost:4000
+- Swagger: http://localhost:4000/api-docs
+
+**Credenciais padrão:**
+- Email: admin@teste.com
+- Senha: 123456
+
+📖 **Guia completo**: Veja [DOCKER_SETUP.md](./DOCKER_SETUP.md) para instruções detalhadas
+
+---
+
+### 💻 Opção 2: Instalação Manual
+
+#### 🧩 1. Clonar o repositório
 ```bash
 git clone https://github.com/Alison148/sistema-turmas-estrutura-.git
 cd sistema-turmas-estrutura-completa
-⚙️ 2. Configurar o backend
-bash
-Copiar código
+```
+
+#### ⚙️ 2. Configurar o backend
+```bash
 cd backend
 npm install
-Crie um arquivo .env dentro da pasta backend/ com o conteúdo:
-
-env
-Copiar código
-PORT=4000
-MONGO_URI=mongodb+srv://usuario:senha@cluster0.mongodb.net/sistema_turmas
-JWT_SECRET=chave_super_secreta
-Inicie o servidor:
-
-bash
-Copiar código
 npm run dev
+```
+
 A API estará disponível em: http://localhost:4000
 
-💻 3. Configurar o frontend
-bash
-Copiar código
+#### 💻 3. Configurar o frontend
+```bash
 cd frontend
 npm install
 ng serve
+```
+
 A aplicação estará disponível em: http://localhost:4200
 
 🔗 Comunicação Frontend ↔ Backend
@@ -131,9 +156,34 @@ DELETE	/alunos/:id	Remove um aluno
 GET	/turmas	Lista todas as turmas
 POST	/turmas	Cria uma nova turma
 
-🧰 Scripts Úteis
-Comando	Descrição
-npm run dev	Inicia o backend com nodemon
-ng serve	Executa o frontend em modo de desenvolvimento
-npm run build	Compila o frontend para produção
-docker-compose up	Executa o projeto completo com Docker
+## 🧰 Scripts Úteis
+
+| Comando | Descrição |
+|---------|-----------|
+| `npm run dev` | Inicia o backend com nodemon |
+| `ng serve` | Executa o frontend em modo de desenvolvimento |
+| `npm run build` | Compila o frontend para produção |
+| `./start-docker.sh` | Script interativo para gerenciar Docker |
+| `docker compose up` | Executa o projeto completo com Docker |
+| `docker compose down` | Para e remove os containers |
+| `docker compose logs -f` | Visualiza logs em tempo real |
+
+## 🐳 Comandos Docker
+
+```bash
+# Construir e iniciar
+docker compose build
+docker compose up -d
+
+# Ver logs
+docker compose logs -f
+
+# Parar containers
+docker compose stop
+
+# Remover containers e volumes
+docker compose down -v
+
+# Reconstruir sem cache
+docker compose build --no-cache
+```

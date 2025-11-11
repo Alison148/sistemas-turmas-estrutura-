@@ -5,7 +5,9 @@ import sqlite3 from "sqlite3";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import swaggerUi from "swagger-ui-express";
-import swaggerDocument from "./openapi.json" assert { type: "json" };
+import { readFileSync } from "fs";
+
+const swaggerDocument = JSON.parse(readFileSync("./openapi.json", "utf-8"));
 
 // ====== CONFIGURAÇÃO ======
 const app = express();
